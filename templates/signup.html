@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | MyProject</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h1>Create an account</h1>
+                <p>Enter your details to get started.</p>
+            </div>
+            <form method="POST" action="{{ url_for('signup') }}">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                </div>
+
+                {% if result %}
+                    <div class="form-group">
+                        <p>{{ result }}</p>
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="register-button">
+                    Create account
+                </button>
+
+            </form>
+
+            <div class="register-footer">
+                <p>Already have an account?
+                    <a href="{{ url_for('index') }}">Sign in</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

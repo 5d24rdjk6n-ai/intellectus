@@ -1,0 +1,87 @@
+
+{% extends 'baseTemplate.html' %}
+
+{% block title %}Intellectus AI{% endblock %}
+
+{% block content %}
+
+<div class="chat-container">
+
+    <!-- Chat Header -->
+    <div class="chat-header">
+        <div>
+            <h1>Intellectus AI</h1>
+            <p>Your personal intelligent assistant</p>
+        </div>
+        <div class="ai-status">
+            <span class="status-indicator"></span>
+            AI Assistant
+        </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="chat-messages">
+
+        <!-- Example AI Message -->
+        {% if response %}
+            <div class="message ai-message">
+                <div class="message-avatar">I</div>
+                <div class="message-content">
+                    <p>{{ response }}</p>
+                </div>
+            </div>
+        {% endif %}
+        {% if error %}
+            <div class="message ai-message">
+                <div class="message-avatar">!</div>
+                <div class="message-content"><p>{{ error }}</p></div>
+            </div>
+        {% endif %}
+
+        <!-- Example User Message -->
+        <!--
+        <div class="message user-message">
+            <div class="message-content">
+                <p>Can you help me with my studies?</p>
+            </div>
+        </div>
+        -->
+
+    </div>
+
+    <!-- Chat Input -->
+    <form method="POST" action="{{ url_for('ai_chat') }}" class="chat-form">
+
+        {% if result %}
+            <div class="form-group">
+                <p>{{ result }}</p>
+            </div>
+        {% endif %}
+
+        <div class="chat-input-container">
+
+            <input
+                type="text"
+                id="chat_bar"
+                name="chat_bar"
+                placeholder="Message the ai..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" class="chat-button">
+                <span>Send</span>
+                <span class="send-icon">➤</span>
+            </button>
+
+        </div>
+
+        <p class="chat-disclaimer">
+            Intellectus AI can make mistakes. Check important information.
+        </p>
+
+    </form>
+
+</div>
+
+{% endblock %}

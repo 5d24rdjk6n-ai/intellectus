@@ -1,0 +1,30 @@
+
+# Obsidian configuration and runtime files
+obsidian-config/
+data/
+
+# Ollama model files
+models/
+
+# Python virtual environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Git
+.git/
+.gitignore
+
+# Environment and secrets
+.env
+.env.*
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log

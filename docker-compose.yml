@@ -1,0 +1,105 @@
+
+services:
+  intellectus:
+    build:
+      context: .
+    container_name: intellectus
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    networks:
+      - intellectus
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+      - ollama
+      - obsidian
+
+  mongodb:
+    image: mongo:8
+    container_name: intellectus-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - intellectus
+
+  obsidian:
+    image: lscr.io/linuxserver/obsidian:latest
+    container_name: intellectus-obsidian
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - ./obsidian-config:/config
+      - ./data:/vault
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    shm_size: "1gb"
+    networks:
+      - intellectus
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: intellectus-ollama
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./models:/modelfiles:ro
+    networks:
+      - intellectus
+    restart: unless-stopped
+
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: intellectus-ollama-init
+    depends_on:
+      - ollama
+    volumes:
+      - ./models:/modelfiles:ro
+    environment:
+      - OLLAMA_HOST=http://intellectus-ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        until ollama list >/dev/null 2>&1; do
+          echo "Waiting for Ollama server..."
+          sleep 2
+        done
+        create_if_missing() {
+          model_name="$$1"
+          modelfile="$$2"
+          if ollama list | grep -Eq "^$${model_name}[[:space:]]"; then
+            echo "Model $${model_name} already exists, skipping."
+          else
+            echo "Creating $${model_name} from $${modelfile}..."
+            ollama create "$${model_name}" -f "$${modelfile}"
+          fi
+        }
+        create_if_missing "intent_classifier:latest" "/modelfiles/intent_classifier_modelfile"
+        create_if_missing "module-leader:latest" "/modelfiles/module_leader_ai_modelfile"
+        create_if_missing "academic_reviewer:latest" "/modelfiles/academic_reviewer_modelfile"
+        create_if_missing "lecturer:latest" "/modelfiles/lecterer_ai_modelfile"
+        create_if_missing "module-identity-agent:latest" "/modelfiles/module_identity_agent_modelfile"
+        create_if_missing "file_name_agent:latest" "/modelfiles/filenameing_agent_modelfile"
+        echo "All Ollama models are ready."
+    networks:
+      - intellectus
+    restart: "no"
+
+volumes:
+  mongodb_data:
+  ollama_data:
+
+networks:
+  intellectus:
+    driver: bridge

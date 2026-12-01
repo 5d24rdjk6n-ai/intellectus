@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MyProject</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="login-header">
+                <h1>Welcome back</h1>
+                <p>Please enter your details to sign in.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('index') }}">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter your username"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           required>
+                </div>
+
+                {% if result %}
+                    <div class="form-group">
+                        <p>{{ result }}</p>
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="login-button">
+                    Sign in
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <p>Don't have an account?
+                    <a href="{{ url_for('signup') }}">Create an account</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
